@@ -1,0 +1,15 @@
+parameters:
+  level: 5
+  paths:
+    - app
+    - routes
+  excludePaths:
+    - tests
+  ignoreErrors:
+    - identifier: missingType.iterableValue
+    - identifier: missingType.return
+    - identifier: property.undeclared
+    - identifier: method.undeclared
+    - identifier: class.notFound
+  reportUnmatchedIgnoredErrors: false
+  treatPhpDocTypesAsCertain: false

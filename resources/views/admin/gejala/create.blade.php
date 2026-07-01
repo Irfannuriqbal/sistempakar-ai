@@ -1,0 +1,51 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Gejala')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><span style="display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:5px;border:1px solid rgba(255,255,255,0.6);font-size:.58rem;font-weight:700;margin-right:.4rem;"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="M14.8 14.8L19 19"></path></svg></span>Tambah Gejala Baru</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="/admin/gejala">
+                    @csrf
+                    
+                    <div class="mb-3">
+                        <label for="kode" class="form-label">Kode Gejala</label>
+                        <input type="text" class="form-control @error('kode') is-invalid @enderror" id="kode" name="kode" placeholder="G01" value="{{ old('kode') }}" required>
+                        @error('kode')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="deskripsi" class="form-label">Deskripsi</label>
+                        <input type="text" class="form-control @error('deskripsi') is-invalid @enderror" id="deskripsi" name="deskripsi" placeholder="layar_gelap" value="{{ old('deskripsi') }}" required>
+                        @error('deskripsi')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="pertanyaan" class="form-label">Pertanyaan</label>
+                        <textarea class="form-control @error('pertanyaan') is-invalid @enderror" id="pertanyaan" name="pertanyaan" rows="3" required>{{ old('pertanyaan') }}</textarea>
+                        @error('pertanyaan')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                        <a href="/admin/gejala" class="btn btn-secondary">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+
+
